@@ -1,0 +1,37 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(student, "Apprenant")
+
+System_Boundary(system, "E-Learning Platform") {
+
+Container(nginx, "API Gateway", "Nginx", "Reverse Proxy")
+Container(frontend, "Learning Portal", "Next.js", "Interface utilisateur")
+
+Container(course, "Course Service", "FastAPI", "Gestion cours")
+Container(user, "User Service", "Node.js", "Auth JWT")
+Container(analytics, "Analytics Service", "FastAPI", "Statistiques")
+Container(ai, "AI Tutor Service", "FastAPI + LLM", "Q&A et quiz")
+Container(n8n, "n8n Automation", "n8n", "Workflow feedback")
+
+ContainerDb(postgres, "PostgreSQL", "Database", "Cours & analytics")
+ContainerDb(mongo, "MongoDB", "Database", "Utilisateurs")
+ContainerDb(redis, "Redis", "Cache", "Cache IA")
+ContainerDb(minio, "MinIO", "Object Storage", "Stockage médias")
+}
+
+Rel(student, frontend, "Utilise")
+Rel(frontend, nginx, "HTTP")
+Rel(nginx, course, "Route")
+Rel(nginx, user, "Route")
+Rel(nginx, analytics, "Route")
+Rel(nginx, ai, "Route")
+Rel(nginx, n8n, "Route")
+
+Rel(course, postgres, "CRUD")
+Rel(analytics, postgres, "Reads")
+Rel(user, mongo, "CRUD")
+Rel(ai, redis, "Cache")
+Rel(course, minio, "Stockage vidéos")
+
+@enduml

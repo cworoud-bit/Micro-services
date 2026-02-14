@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+
+actor Apprenant
+actor Instructeur
+actor Admin
+
+rectangle Platform {
+Apprenant -- (S'inscrire)
+Apprenant -- (Se connecter)
+Apprenant -- (Rechercher cours)
+Apprenant -- (Suivre cours)
+Apprenant -- (Chat IA)
+Apprenant -- (Donner feedback)
+
+Instructeur -- (Créer cours)
+Instructeur -- (Gérer contenu)
+
+Admin -- (Consulter analytics)
+Admin -- (Gérer utilisateurs)
+}
+
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(student, "Apprenant", "Suit les cours et interagit avec l'IA")
+Person(instructor, "Instructeur", "Crée et gère les cours")
+Person(admin, "Administrateur", "Supervise la plateforme")
+
+System(platform, "E-Learning Platform", "Plateforme microservices avec IA intégrée")
+
+System_Ext(llm, "LLM Local", "Modèle IA local")
+System_Ext(email, "Service Email", "Notifications automatiques")
+
+Rel(student, platform, "Utilise")
+Rel(instructor, platform, "Gère")
+Rel(admin, platform, "Administre")
+
+Rel(platform, llm, "Génère réponses IA")
+Rel(platform, email, "Envoie notifications")
+
+@enduml

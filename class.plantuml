@@ -1,0 +1,44 @@
+@startuml
+
+class User {
+id
+name
+email
+password
+role
+}
+
+class Course {
+id
+title
+description
+price
+}
+
+class Lesson {
+id
+title
+content
+videoUrl
+}
+
+class Enrollment {
+id
+progress
+completed
+}
+
+class Feedback {
+id
+rating
+comment
+summaryAI
+}
+
+User "1" -- "*" Enrollment
+Course "1" -- "*" Lesson
+User "1" -- "*" Feedback
+Course "1" -- "*" Feedback
+Course "1" -- "*" Enrollment
+
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+
+node "Docker Host" {
+
+node "nginx-gateway :80/443"
+node "learning-frontend :3000"
+node "course-service :8001"
+node "user-service :8002"
+node "analytics-service :8003"
+node "ai-tutor-service :8004"
+node "n8n-automation :5678"
+
+node "PostgreSQL :5432"
+node "MongoDB :27017"
+node "Redis :6379"
+node "MinIO :9000"
+}
+
+@enduml

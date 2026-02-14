@@ -1,0 +1,29 @@
+@startuml
+
+actor User
+participant Frontend
+participant UserService
+participant CourseService
+participant AITutor
+participant LLM
+participant n8n
+
+User -> Frontend : Login
+Frontend -> UserService : Authenticate
+UserService --> Frontend : JWT
+
+User -> CourseService : Enroll
+CourseService --> User : Confirmation
+
+User -> AITutor : Ask Question
+AITutor -> LLM : Generate Answer
+LLM --> AITutor : Response
+AITutor --> User : Answer
+
+User -> Frontend : Submit Feedback
+Frontend -> n8n : Trigger workflow
+n8n -> AITutor : Summarize
+n8n -> Database : Store
+n8n -> Email : Notify
+
+@enduml
